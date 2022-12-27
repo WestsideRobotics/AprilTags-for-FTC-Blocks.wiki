@@ -243,7 +243,9 @@ From the AprilTag toolbox, pull out another myBlock called `startAprilTagDetecto
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/535-startDetector.png]]</p>
 
-This myBlock uses default camera resolution of 640 x 480 pixels.  You must enter values that are **supported by your webcam** and adequate for detecting your AprilTag on the Signal Sleeve at the intended distance.  If they aren't supported, your OpMode will give an error message that should list the actual resolutions supported:
+This myBlock uses default camera resolution of 640 x 480 pixels.  You must enter values that are **supported by your webcam** and [**adequate**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#Field-Testing) for detecting your AprilTag on the Signal Sleeve at the intended distance.
+
+If the values aren't supported, your OpMode will give an error message that should list the actual resolutions supported:
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/550-DH-resolution-error.png]]</p>
 
@@ -277,11 +279,13 @@ Touch the 3-dots menu icon at top right, and select the new item `Camera Stream`
 
 Now point the webcam at these AprilTag ID codes of 1, 2 and 3.
 
+<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/020-tags-1-2-3.png]]</p>
+
 <i>You could also open the PDF file containing the numbers 0 through 20, in the family 36h11.  Or do a Google search of AprilTag images; you should get many recognitions.</i>.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/610-DS-Camera-Stream-1-2-3.png]]</p>
 
-Refresh the Camera Stream.  Wow!  You should see colorful boxes projecting from the detected AprilTags.  These boxes can help with pose data (position and orientation), but we simply want to verify that your OpMode's detection is working.  Hooray!
+Refresh the Camera Stream.  **WOW!**  You should see colorful boxes projecting from the detected AprilTags.  The boxes are unrelated to your goal here, but they do verify that your OpMode's AprilTag detection is working.  Hooray!
 
 <i>Look closely to see the X, Y and Z axis at the center of each AprilTag; they are green, red and blue, respectively.  You can also see the larger blue and green box protruding from each AprilTag.  These are indicators related to **pose** (position and orientation), beyond the scope of this tutorial. 
  Yes, you could navigate based on the Signal Sleeve!</i>
@@ -409,6 +413,16 @@ You now have no further use for the pipeline of webcam images being collected an
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/730-closeDetector.png]]</p>
 
 Place this Block immediately after exiting from the green `repeat while` loop.
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
+
+## Field Testing
+
+Print and attach, or otherwise display, your AprilTag images on a Signal Sleeve in accordance with [**FTC Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), Section 7.5, [**as amended**](https://ftc-qa.firstinspires.org/).
+
+Experiment with tag sizes and positions, webcam placement and angle, lighting, backgrounds, etc.  Find a combination you like, and document this in your Engineering Notebook or Portfolio.
+
+Adjust your Blocks code as needed, based on real-world conditions of the FTC field and your robot.  This might include **camera resolution**, described above for `startAprilTagDetector`, or **detection logic**.  For advanced adjustments, see a separate tutorial on [**webcam settings**](http://ftc-docs.firstinspires.org/programming_resources/vision/webcam_controls/webcam-controls.html).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
