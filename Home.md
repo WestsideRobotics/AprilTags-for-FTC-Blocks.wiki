@@ -4,7 +4,7 @@
 
 This tutorial describes an alternate way for **FTC Blocks teams** to detect the POWERPLAY Signal Sleeve using **AprilTag**.
 
-The 'officially suggested' technology is [**FTC-ML**](https://ftc-docs.firstinspires.org/ftc_ml/index.html), using Machine Learning to train a custom [**TensorFlow Lite**](http://ftc-docs.firstinspires.org/programming_resources/vision/tensorflow_pp_2022/tensorflow_pp_2022.html) model.  The resulting model of a team's Sleeve can be used in [**Blocks**](https://ftc-docs.firstinspires.org/ftc_ml/implement/blocks/blocks.html) or [**Java**](https://ftc-docs.firstinspires.org/ftc_ml/implement/obj/obj.html) Sample OpModes for TensorFlow Object Detection (TFOD).
+The officially suggested technology is [**FTC-ML**](https://ftc-docs.firstinspires.org/ftc_ml/index.html), using Machine Learning to train a custom [**TensorFlow Lite**](http://ftc-docs.firstinspires.org/programming_resources/vision/tensorflow_pp_2022/tensorflow_pp_2022.html) model.  The resulting model of a team's Sleeve can be used in [**Blocks**](https://ftc-docs.firstinspires.org/ftc_ml/implement/blocks/blocks.html) or [**Java**](https://ftc-docs.firstinspires.org/ftc_ml/implement/obj/obj.html) Sample OpModes for TensorFlow Object Detection (TFOD).
 
 FTC teams are free to use **other methods** to detect the Sleeve.  Blocks or Java teams can use a [**color sensor**](https://www.revrobotics.com/rev-31-1537/), which works best at close range.   Detecting color or other simple features via webcam (without TFOD) is also possible.
 
@@ -22,7 +22,7 @@ Blocks teams will use three major resources here:
 
 Much credit to EasyOpenCV developer [**@Windwoes**](https://github.com/Windwoes), myBlocks developer [**@lizlooney**](https://github.com/lizlooney), and the smart people at [**UMich/AprilTag**](https://april.eecs.umich.edu/software/apriltag).
 
-<i>This tutorial uses **webcam**.  Simple edits would allow using the **internal camera** of an Android RC phone.</i>
+<i>This tutorial uses a **webcam**.  Simple edits would allow using the **internal camera** of an Android RC phone.</i>
 
 <i>This capability exists for an FTC Robot Controller (RC) running Android 7 and higher. Moto G 2nd Gen and Moto G 3rd Gen RC phones cannot use this feature.</i>
 
@@ -30,7 +30,7 @@ Much credit to EasyOpenCV developer [**@Windwoes**](https://github.com/Windwoes)
 
 ## AprilTag Overview
 
-Developed at the University of Michigan, [**AprilTag**](https://april.eecs.umich.edu/software/apriltag) is like a 2D barcode or a simplified QR Code.
+Developed at the University of Michigan, [**AprilTag**](https://april.eecs.umich.edu/software/apriltag) is like a 2D barcode or a simplified QR Code.  It contains a numeric ID code and can be used for location and orientation.
 
 <i>AprilTag is a type of **visual fiducial**, or fiducial marker, containing information and designed for easy recognition.</i>
 
@@ -40,9 +40,13 @@ These samples represent different formats, or **families**.  Here you will choos
 
 We suggest a common family called **36h11**.  They're very nice people.
 
-Download {**this PDF file**](link) showing the **numbers 0 through 20** from the 36h11 family -- save it on your computer in a new folder called "AprilTag for Blocks".  Other files will be stored here.
+Download this PDF file [**AprilTag_0-20_family36h11.pdf**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTag_0-20_family36h11.pdf) showing the **numbers 0 through 20** from the 36h11 family.  Each number is the **ID code** of that tag.
 
-Which images to put on the Sleeve?  Here we'll make the obvious and boring choice of **the numbers 1, 2 and 3**.  You are free to choose other standard ID codes, from any family, or generate your own custom AprilTags such as "Manny", "Moe" and "Jack".
+<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/015-AprilTagPDF-download.png]]</p>
+
+Click the Download button (green arrow above).  Save it on your computer in a **new folder** called "AprilTag for Blocks".  Other files will be stored here.
+
+Which images to put on the Sleeve?  Here we'll make the obvious and boring choice of **the numbers 1, 2 and 3**.  You are free to choose other standard (numeric) ID codes, from any family, or generate your own custom AprilTags.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/020-tags-1-2-3.png]]</p>
 
@@ -52,7 +56,7 @@ Later you can print and attach, or otherwise display, these images on a Signal S
 
 ## AprilTag Library
 
-You are welcome to study AprilTag's advantages and how it works.  But you can use them without learning those details.  This is the benefit of **libraries** in programming -- other people have figured out those details, allowing you to focus on your own project goals.
+You are welcome to study AprilTag's advantages and how it works.  But you can use it without learning those details.  This is the benefit of **libraries** in programming -- other people have figured out those details, allowing you to focus on your own project goals.
 
 <i>Many people drive cars, without knowing how an internal combustion engine works.  Just turn the key, and step on the gas pedal.<i>
 
@@ -62,9 +66,9 @@ https://repo1.maven.org/maven2/org/openftc/apriltag/1.1.1/apriltag-1.1.1.aar
 
 Where do `.aar` files come from?   Sometimes the developer of a library or repository makes an Android Archive (.aar) or Java Archive (.jar) available for public download, to encourage its use.
 
-In this case, the open-source AprilTag project is now coded in C and Python, but no longer in Java.  An FTC developer @Windwoes used JNI code to create this `.aar` file that's compatible with Java.  Hooray!
+In this case, the open-source AprilTag project is now coded in C and Python, but no longer in Java.  EasyOpenCV developer [**@Windwoes**](https://github.com/Windwoes) used [**JNI code**](https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/intro.html) to create this `.aar` file that's compatible with Java.  Hooray!
 
-This file was publicly released on Dec. 6, 2022 [**here**](https://github.com/OpenFTC/EOCV-AprilTag-Plugin/issues/4), now with the Dec. 22, 2022 update to version 1.1.1.
+How new is this resource?  The file was publicly released on Dec. 6, 2022 [**here**](https://github.com/OpenFTC/EOCV-AprilTag-Plugin/issues/4), now with the Dec. 22, 2022 update to version 1.1.1 as linked above.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -72,19 +76,19 @@ This file was publicly released on Dec. 6, 2022 [**here**](https://github.com/Op
 
 [**EasyOpenCV**](https://github.com/OpenFTC/EasyOpenCV#readme) is an FTC-optimized version of [**OpenCV**](https://opencv.org/), an open-source computer vision library providing many ways to capture and process images from cameras.
 
-At the EasyOpenCV repository, its developer @Windwoes provides an Android Archive that supports FTC myBlocks.  At the following page, download only the `.aar` file, saving it in the same folder called "AprilTag for Blocks":
+The EasyOpenCV repository provides an Android Archive that supports FTC myBlocks.  At the following page, download only the `.aar` file, saving it in the same folder called "AprilTag for Blocks":
 
 https://github.com/OpenFTC/EasyOpenCV/releases/tag/v1.5.2
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/050-easyopencv.png]]</p>
 
-Again, you are welcome to learn all about EasyOpenCV's [**useful features**](https://github.com/OpenFTC/EasyOpenCV#documentation) and how they work.  In this tutorial, we will focus on detecting an AprilTag on a Sleeve.
+Again, you are welcome to learn all about EasyOpenCV's many [**useful features**](https://github.com/OpenFTC/EasyOpenCV#documentation) and how they work.  This tutorial focuses only on detecting an AprilTag's ID code.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
 ## Add Libraries to OnBot Java
 
-Turn on your Robot Controller (Control Hub or RC phone), and connect your computer to its WiFi network as usual.  In the Chrome browser, open the FTC programming interface and click `OnBotJava`.
+Turn on your Robot Controller (Control Hub or RC phone), and connect your computer to the RC's WiFi network as usual.  In the Chrome browser, open the FTC programming interface and click `OnBotJava`.
 
 At the top left, click the large black "Upload" arrow (see green circle below).  Navigate to your "AprilTag for Blocks" folder, and upload both **`.aar` files, one at a time:
 
@@ -98,13 +102,13 @@ As shown above in the yellow rectangle, this action creates a folder called Exte
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
-## Java Methods
+## Background Study
 
-These two libraries provide many Java classes related to AprilTags and computer vision.  Below we will we create Java methods or commands that use these classes.
+These two libraries provide many Java classes related to AprilTag and computer vision.  Below we will we create Java methods or commands that use these classes.
 
 And, we want to make these methods available to Blocks, in the form of myBlocks.
 
-To proceed, you will need to read and generally follow some Java code.  Not to worry!  The following two tutorials should allow you to understand what the Java code is doing.
+To proceed, you should **read and generally follow some Java code**.  Not to worry!  The following two tutorials should allow you to understand what the Java code is doing.
 
 Read at least the first 4 sections of this tutorial on myBlocks:
 
@@ -118,17 +122,13 @@ Pay attention to Step 3B, where a library method is provided to a Blocks user wi
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
-## Create myBlocks
+With that background, your next (coding) steps are:
 
-With that background, now we start our coding.
-
-Here we have two goals:
-
-- use library methods to actually interpret any detected AprilTags
+- use library methods to process any detected AprilTags
 
 - **annotate** these methods to appear as myBlocks
 
-Annotation is simply one command placed **immediately before** each method to be available in Blocks.  From the tutorials, here's an example annotation:
+Annotation is simply one `@ExportToBlocks` command placed **immediately before** each method to be available in Blocks.  From the tutorials, here's an example annotation:
 
 ```java
 @ExportToBlocks (
@@ -142,17 +142,33 @@ Annotation is simply one command placed **immediately before** each method to be
 
 <i>Optional annotation labels are `heading` and `color`.  Fun to try!</i>
 
-Download the following Java file to your computer, again in the "AprilTag for Blocks" folder.
+## Create myBlocks
 
-code link
+Click the following link, to see OnBot Java (OBJ) code that uses the library classes:
 
-AprilTagSimpleBlocksWebcam.java
+https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTagSimpleBlocksWebcam.java
 
-Now upload that file to OnBot Java, by clicking the large black Plus sign (green circle below).
+<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/072-SimpleBlocks-copy.png]]</p>
 
-<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/075-java-upload-1.png]]</p>
+This page has no "Download" button.  So you'll copy the Java code directly from here to Onbot Java.
 
-Read through the Java code, looking at each method and its myBlock annotation.  Each one will be a purple myBlock that appears in the Blocks menu, under Java Classes.  More on that below.
+Click the `Copy raw contents` icon (green arrow).
+
+In OnBot Java, click the large black plus-sign to Add File.  
+
+<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/075-NewFile.png]]</p>
+
+At the "New File" pop-up, enter the name "AprilTagSimpleBlocksWebcam" and click "OK" (green arrow above).
+
+Click the filename at the left side, to open the file (just 7 lines of basic code).  Select all the text as follows:
+
+<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/077-SelectAll.png]]</p>
+
+Delete all the text, then Paste the Java text copied from the prevous step.  Keyboard short-cut: <Control-A>, <Control-V>
+
+You may now save this code to your computer, again in the "AprilTag for Blocks" folder.  Right-click the filename and choose "Download".
+
+Read through the Java code, looking at the 7 methods and their myBlock annotations.  Each one will be a purple or green myBlock that appears in the Blocks menu, under Java Classes.
 
 Each annotation includes a short comment describing the method.  In general we'll use these methods in the order they are defined:
 
@@ -170,7 +186,7 @@ Each annotation includes a short comment describing the method.  In general we'l
 
 - closeAprilTagDetector()
 
-This Java file is a simplified version of [**a more capable sample**](link) provided by @Windwoes.  It can provide location and orientation information -- something to consider!
+This Java file is a simplified version of [**a more capable sample**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTagBlocksBridge.java) provided by [**@Windwoes**](https://github.com/Windwoes).  It can provide location and orientation information -- something to consider!
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
