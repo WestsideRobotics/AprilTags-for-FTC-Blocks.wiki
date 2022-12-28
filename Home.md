@@ -1,5 +1,5 @@
 # AprilTags for FTC Blocks
-<i>first draft posted 12-27-2022</i>
+<i>v01 first draft posted 12-27-2022</i>
 
 ## Introduction
 
@@ -457,11 +457,13 @@ Adjust your Blocks code as needed, based on real-world conditions of the FTC fie
 
 ## Robot Driving
 
-You can now use a new 3-way IF-DO structure to drive the robot to the correct POWERPLAY parking zone.
+After exiting the detection loop and deactivating the pipeline, you can now add a new 3-way IF-DO structure to **drive the robot** to the correct POWERPLAY **parking zone**.
 
 Use Blocks **Functions** for each sequence of driving actions.  This may include first scoring the preloaded Cone, and perhaps more, before parking.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/740-driving-Functions.png]]</p>
+
+<i>Hint: Functions may contain Functions!  Consider using a Function for any common action/sequence that appears in multiple code sections.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
