@@ -1,8 +1,11 @@
 # AprilTags for FTC Blocks
+<i>first draft posted 12-27-2022</i>
 
 ## Introduction
 
 This tutorial describes an alternate way for **FTC Blocks teams** to detect the POWERPLAY Signal Sleeve using **AprilTag**.
+
+<i>Caveat: this is intended as a **learn-by-doing** exercise, not a place to "grab some code".  There is no complete OpMode at the end of this tutorial!  (But a patient student will be up and running.)</i>
 
 The officially suggested technology is [**FTC-ML**](https://ftc-docs.firstinspires.org/ftc_ml/index.html), using Machine Learning to train a custom [**TensorFlow Lite**](http://ftc-docs.firstinspires.org/programming_resources/vision/tensorflow_pp_2022/tensorflow_pp_2022.html) model.  The resulting model of a team's Sleeve can be used in [**Blocks**](https://ftc-docs.firstinspires.org/ftc_ml/implement/blocks/blocks.html) or [**Java**](https://ftc-docs.firstinspires.org/ftc_ml/implement/obj/obj.html) Sample OpModes for TensorFlow Object Detection (TFOD).
 
