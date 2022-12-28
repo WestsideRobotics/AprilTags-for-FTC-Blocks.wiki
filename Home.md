@@ -60,7 +60,7 @@ You are welcome to study AprilTag's advantages and how it works.  But you can us
 
 <i>Many people drive cars, without knowing how an internal combustion engine works.  Just turn the key, and step on the gas pedal.<i>
 
-We need only one file, containing the AprilTag library.  This is called an Android Archive or **`.aar` file**.  Download the following file, saving it in the same folder called "AprilTag for Blocks":
+You need only one file, containing the AprilTag library.  This is called an Android Archive or **`.aar` file**.  Download the following file, saving it in the same folder called "AprilTag for Blocks":
 
 https://repo1.maven.org/maven2/org/openftc/apriltag/1.1.1/apriltag-1.1.1.aar
 
@@ -90,7 +90,7 @@ Again, you are welcome to learn all about EasyOpenCV's many [**useful features**
 
 Turn on your Robot Controller (Control Hub or RC phone), and connect your computer to the RC's WiFi network as usual.  In the Chrome browser, open the FTC programming interface and click `OnBotJava`.
 
-At the top left, click the large black "Upload" arrow (see green circle below).  Navigate to your "AprilTag for Blocks" folder, and upload both **`.aar` files, one at a time:
+At the top left, click the large black "Upload" arrow (see green circle below).  Navigate to your "AprilTag for Blocks" folder, and upload both **`.aar`** files, one at a time:
 
 - `apriltag-1.1.1.aar` 
 
@@ -100,31 +100,29 @@ At the top left, click the large black "Upload" arrow (see green circle below). 
 
 As shown above in the yellow rectangle, this action creates a folder called ExternalLibraries containing the two uploaded library Archive files.
 
+Now these two libraries can provide their Java classes related to AprilTag and computer vision.  Below we will we create Java methods or commands that use these classes.
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
 ## Background Study
 
-These two libraries provide many Java classes related to AprilTag and computer vision.  Below we will we create Java methods or commands that use these classes.
+You want to make these Java methods available to Blocks, in the form of myBlocks.
 
-And, we want to make these methods available to Blocks, in the form of myBlocks.
+To proceed, you should **read and generally follow some Java code**.  Not to worry!  The following two tutorials help you learn what the Java code is doing.
 
-To proceed, you should **read and generally follow some Java code**.  Not to worry!  The following two tutorials should allow you to understand what the Java code is doing.
-
-Read at least the first 4 sections of this tutorial on myBlocks:
+Read at least the first 4 sections of this tutorial on **myBlocks**:
 
 http://ftc-docs.firstinspires.org/programming_resources/shared/myblocks/index.html
 
-And read about External Libraries here:
+And read about **External Libraries** here:
 
 http://ftc-docs.firstinspires.org/programming_resources/shared/external_libraries_blocks/external-libraries-blocks.html
 
-Pay attention to Step 3B, where a library method is provided to a Blocks user with a myBlock.
+Pay attention to **Step 3B**, where a library method is provided to Blocks users with a myBlock.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
+After studying that background, your next (coding) steps are:
 
-With that background, your next (coding) steps are:
-
-- use library methods to process any detected AprilTags
+- use library classes to process camera images and detected AprilTags
 
 - **annotate** these methods to appear as myBlocks
 
@@ -132,8 +130,8 @@ Annotation is simply one `@ExportToBlocks` command placed **immediately before**
 
 ```java
 @ExportToBlocks (
-    comment = "This myBlock returns the hypotenuse (longest side) of the right triangle" +
-              " with legs whose lengths are specified by the two given numbers.",
+    comment = "This myBlock returns the hypotenuse (longest side) of the right triangle " +
+              "with legs whose lengths are specified by the two given numbers.",
     tooltip = "calculate hypotenuse of 2 sides",
     parameterLabels = {"side a", "side b"},
     parameterDefaultValues = {"3.0", "4.0"}
@@ -142,19 +140,21 @@ Annotation is simply one `@ExportToBlocks` command placed **immediately before**
 
 <i>Optional annotation labels are `heading` and `color`.  Fun to try!</i>
 
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
+
 ## Create myBlocks
 
-Click the following link, to see OnBot Java (OBJ) code that uses the library classes:
+Click the following link, to see the Java program that contains myBlocks methods:
 
 https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTagSimpleBlocksWebcam.java
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/072-SimpleBlocks-copy.png]]</p>
 
-This page has no "Download" button.  So you'll copy the Java code directly from here to Onbot Java.
+This page has no "Download" button.  So you'll copy the Java code directly from here to OnBot Java.
 
-Click the `Copy raw contents` icon (green arrow).
+Click the `Copy raw contents` icon (green arrow).  This places the Java code onto your computer's 'clipboard'.
 
-In OnBot Java, click the large black plus-sign to Add File.  
+In OnBot Java, click the large black plus-sign to **Add File**.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/075-NewFile.png]]</p>
 
@@ -164,27 +164,29 @@ Click the filename at the left side, to open the file (just 7 lines of basic cod
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/077-SelectAll.png]]</p>
 
-Delete all the text, then Paste the Java text copied from the prevous step.  Keyboard short-cut: <Control-A>, <Control-V>
+Delete all the text, then Paste the Java text copied from the above step.  Keyboard short-cut: CTRL-A, CTRL-V
 
 You may now save this code to your computer, again in the "AprilTag for Blocks" folder.  Right-click the filename and choose "Download".
 
-Read through the Java code, looking at the 7 methods and their myBlock annotations.  Each one will be a purple or green myBlock that appears in the Blocks menu, under Java Classes.
+<i>Alternate method: At the original github page showing `AprilTagSimpleBlocksWebcam.java`, click the `Raw` button instead of the `Copy raw contents` icon.  At the next page, right-click and "Save as...".  Before clicking "Save", remove the ".txt" added to the filename.  After download to your "AprilTag for Blocks" folder, click the `Upload Files` icon in OnBot Java.</i>
 
-Each annotation includes a short comment describing the method.  In general we'll use these methods in the order they are defined:
+Read through the Java code, looking at the 7 methods and their myBlock annotations.  Each one will become a myBlock that appears in the Blocks menu, under Java Classes.
 
-- createAprilTagDetector()
+Each annotation includes a short comment describing the method.  In general you'll use these methods in the order they are defined:
 
-- startAprilTagDetector()
+- `createAprilTagDetector()`
 
-- getAllDetections()
+- `startAprilTagDetector()`
 
-- getHowManyDetections()
+- `getAllDetections()`
 
-- getOneDetection()
+- `getHowManyDetections()`
 
-- getID()
+- `getOneDetection()`
 
-- closeAprilTagDetector()
+- `getID()`
+
+- `closeAprilTagDetector()`
 
 This Java file is a simplified version of [**a more capable sample**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTagBlocksBridge.java) provided by [**@Windwoes**](https://github.com/Windwoes).  It can provide location and orientation information -- something to consider!
 
@@ -192,46 +194,55 @@ This Java file is a simplified version of [**a more capable sample**](https://gi
 
 ## Webcam Access
 
-Finally we must set up the connection to the webcam, and the tools to process its images.
+Finally you must set up the connection to the webcam, and the tools to process its images.
 
 <i>EasyOpenCV does **not** use Vuforia to access the webcam, as for TensorFlow Object Detection (TFOD).  Instead it uses OpenCV software.</i>
 
-First we create a "pipeline", the steps to collect and process images from the camera.  You can learn more about pipelines [**here**]
-(https://github.com/OpenFTC/EasyOpenCV/blob/master/doc/user_docs/pipelines_overview.md).
+First you'll create a "pipeline", the steps to collect and process images from the camera.  You can learn more about pipelines [**here**](https://github.com/OpenFTC/EasyOpenCV/blob/master/doc/user_docs/pipelines_overview.md).
 
-Download the following Java file to your computer, again in the "AprilTag for Blocks" folder.
+Click the following link, to see the Java program that operates the pipeline:
 
-code link
+https://github.com/OpenFTC/EOCV-AprilTag-Plugin/blob/master/examples/src/main/java/org/firstinspires/ftc/teamcode/AprilTagDetectionPipeline.java
 
-https://github.com/OpenFTC/EOCV-AprilTag-Plugin/tree/master/examples/src/main/java/org/firstinspires/ftc/teamcode
+<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/085-pipeline-copy-raw.png]]</p>
 
-<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/080-pipeline-download.png]]</p>
+Follow the same steps as above, to copy the Java code directly from here to Onbot Java (OBJ).
 
-AprilTagDetectionPipeline.java
+- Click the `Copy raw contents` icon (green arrow).  This places the Java code onto your computer's 'clipboard'.
 
+- In OnBot Java, click the large black plus-sign to **Add File**.
 
-Now upload that file to OnBot Java, by clicking the large black Plus sign (green circle below).
+- At the "New File" pop-up, enter the name "AprilTagDetectionPipeline" and click "OK".
 
-<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/085-java-upload-2.png]]</p>
+- Click the filename at the left side, to open the file (just 7 lines of basic code).
 
-There's no need here to study this Java code; it's highly technical and won't be edited for this exercise.  The program collects a camera image using OpenCV, searches it for one or more AprilTags, and draws a colorful box projecting from each AprilTag.  This pipeline can also provide location and orientation data, but we focus here on simply recognizing the ID code of any detected AprilTag.
+- Select and delete all the text, then Paste the Java text copied from the above step.  Keyboard short-cut: CTRL-A, CTRL-V
+
+- Save this code to your computer, again in the "AprilTag for Blocks" folder.  Right-click the filename and choose "Download".
+
+<i>Alternate method: At the original github page showing `AprilTagDetectionPipeline.java`, click the `Raw` button instead of the `Copy raw contents` icon.  At the next page, right-click and "Save as...".  Before clicking "Save", remove the ".txt" added to the filename.  After download to your "AprilTag for Blocks" folder, click the `Upload Files` icon in OnBot Java.</i>
+
+There's no need here to study this Java code; it's highly technical and won't be edited for this exercise.  The program collects a camera image using OpenCV, searches it for one or more AprilTags, and draws a colorful box projecting from each AprilTag.  This pipeline can also provide location and orientation data, but we focus here on simply getting an AprilTag ID code.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
 ## Build Everything
 
-Still at the OnBot Java screen, click the round wrench icon at lower right.  This compiles all the code appearing  at the left-side menu, preparing it to actually run.
+Still at the OnBot Java screen, click the round wrench icon at lower right.  This compiles all the code appearing at the left-side menu, preparing it to actually run.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/100-build-everything.png]]</p>
 
-Any **build errors** must be resolved before proceeding.  Carefully read the messages for the filename, line number and type of error.  If you had other OnBot Java programs with serious problems, consider Download and Delete, or **comment out** all their code with <CTRL> <A> and <CTRL> </>.
-Continue this, until clicking the Build Everything icon gives "Build SUCCESSFUL!".
+Any **build errors** must be resolved before proceeding.  Carefully read the messages for the filename, line number and type of error.  
+
+If you had other OnBot Java programs with serious problems, consider Download and Delete, or **comment out** all their code with keyboard **CTRL-A** and **CTRL-/**.
+
+Continue this, until clicking the Build Everything icon gives **"Build SUCCESSFUL!"**.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
 ## Blocks Programming - Part 1
 
-At last!  Let's make a Blocks OpMode to detect an AprilTag.  Click `Blocks` at the top red interface bar.
+At last!  Let's make a **Blocks OpMode** to detect an AprilTag.  Click `Blocks` at the top red interface bar.
 
 Click `Create New Op Mode`, name it `mySample_AprilTagWebcam`, then click `OK`.  You don't need an existing Sample OpMode -- you will use your own custom myBlocks!
 
@@ -243,9 +254,9 @@ Your class is called `AprilTagSimpleBlocksWebcam`, the name of the Java file con
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/500-AprilTag-palette.png]]</p>
 
-Any parameters appear as pre-filled sockets.  These default values can be edited directly in Blocks, if needed.
+Numeric parameters appear as pre-filled sockets.  These default values can be edited directly in Blocks, if needed.
 
-At the Variables menu, click `Create variable...` to make a new variable called "myDetector".  This is the name of the overall pipeline to collect and process webcam images.
+At the Variables menu, click `Create variable...` to make a new Variable called "myDetector".  This Java object is the name of **your pipeline** to collect and process webcam images.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/510-new-Variable.png]]</p>
 
@@ -253,31 +264,31 @@ Assign `myDetector` with the `createAprilTagDetector` myBlock from the AprilTag 
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/525-createDetector.png]]</p>
 
-<i>The default parameter values don't matter, for our simple task of detecting an AprilTag ID code.</i>
+<i>The default parameter values don't matter, for our simple task of getting an AprilTag ID code.</i>
 
-From the AprilTag toolbox, pull out another myBlock called `startAprilTagDetector`.  Plug in the Variable `myDetector` which was assigned in the previous step.
+From the AprilTag toolbox, pull out another myBlock called `startAprilTagDetector`.  Plug in the Variable or object `myDetector` which was created in the previous step.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/535-startDetector.png]]</p>
 
-This myBlock uses default camera resolution of 640 x 480 pixels.  You must enter values that are **supported by your webcam** and [**adequate**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#Field-Testing) for detecting your AprilTag on the Signal Sleeve at the intended distance.
+This myBlock uses a default **camera resolution** of 640 x 480 pixels.  The values here must be **supported by your webcam** and [**adequate**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#Field-Testing) for detecting your AprilTag on the Signal Sleeve at the intended distance.
 
-If the values aren't supported, your OpMode will give an error message that should list the actual resolutions supported:
+If the values aren't supported, your OpMode will give an error message that should list the actual resolutions supported by your webcam:
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/550-DH-resolution-error.png]]</p>
 
 Use the default values for now, but return here to enter a legal, adequate resolution as needed.
 
-**To review:** you placed a newly created pipeline into a Variable, or Java object, named `myDetector`.  Then you started running that pipeline.
-
 Now place these first two myBlock expressions in the INIT section of your OpMode, before `waitForStart`. 
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/570-init-code.png]]</p>
 
-In this example, we will use the INIT period only for **starting** the pipeline.  Actual evaluation of the images will begin **after** touching the START button on the Driver Station.
+**To review:** you assigned a newly created pipeline to a Variable, or Java object, named `myDetector`.  Then you started running that pipeline.
 
-Later you could begin evaluating the Sleeve images before START, but don't let your code "decide" too quickly on the final ID tag!  FTC field randomization might take a while, or it might be re-done, or your camera might pick up confusing background motion and images before the actual start of Autonomous.
+In this example, you will use the INIT period only for **starting** the pipeline.  Actual evaluation of the images will begin **after** touching the START button on the Driver Station.
 
-<i>Technical notes: fx, fy, cx, cy are **lens intrinsics** (camera calibration) and are only important if you want good 6-degree-of-freedom **pose data** (position and orientation) from the AprilTag target.  If you care only about ID detection, having them correct doesn't matter.  If you do want them correct, you can copy them from the webcam calibration file in the SDK, or, you can use [**3DF Zephyr**](https://www.3dflow.net/3df-zephyr-photogrammetry-software/).  These values are specific to a camera and resolution.  For example, these default values are for a Logitech C920 webcam at 800 x 448 pixels.</i>
+Later you could begin evaluating the Sleeve images **before START**, but don't let your code "decide" too quickly on the ID code!  FTC field randomization might take a while, or it might be re-done, or your camera might pick up confusing background motion and images before the actual start of Autonomous.
+
+<i>Technical notes: fx, fy, cx, cy are **lens intrinsics** (from camera calibration) and are only important if you want good 6-degree-of-freedom **pose data** (position and orientation) from the AprilTag target.  If you care only about ID detection, having them correct doesn't matter.  Correct values appear in the FTC SDK [**webcam calibration file**](https://github.com/FIRST-Tech-Challenge/FtcRobotController/blob/master/TeamCode/src/main/res/xml/teamwebcamcalibrations.xml), or you can use [**3DF Zephyr**](https://www.3dflow.net/3df-zephyr-photogrammetry-software/).  These values are specific to a camera and resolution.  For example, Logitech C270 webcam at 640 x 480 has fx=822.317, fy=822.317, cx=319.495, cy=242.502.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -287,24 +298,24 @@ We can already test this INIT portion of the OpMode, to verify the pipeline is w
 
 Click `Save OpMode`, then connect your Driver Station device (Driver Hub or DS phone) to the Robot Controller.
 
-Select your OpMode from the Autonomous menu, turn off the 30-second timer, then touch `**INIT**`.  Stop there!
+Select your OpMode from the Autonomous menu, turn off the 30-second timer, then touch `**INIT**`.  Don't touch START!
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/600-DS-Camera-Stream-menu.png]]</p>
 
 Touch the 3-dots menu icon at top right, and select the new item `Camera Stream`.  This should be familiar from your work with TFOD.  The display shows the webcam's view; touch the image to update it.  (It's not live video, to conserve bandwidth.)
 
-Now point the webcam at these AprilTag ID codes of 1, 2 and 3.
+Now point the webcam at these AprilTag ID codes of 1, 2 and 3.  Refresh the Camera Stream.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/020-tags-1-2-3.png]]</p>
 
-<i>You could also open the PDF file containing the numbers 0 through 20, in the family 36h11.  Or do a Google search of AprilTag images; you should get many recognitions.</i>.
+<i>You could also open the PDF file containing the numbers 0 through 20, in the family 36h11.  Or search Google for AprilTag images.</i>.
+
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/610-DS-Camera-Stream-1-2-3.png]]</p>
 
-Refresh the Camera Stream.  **WOW!**  You should see colorful boxes projecting from the detected AprilTags.  The boxes are unrelated to your goal here, but they do verify that your OpMode's AprilTag detection is working.  Hooray!
+**WOW!**  You should see colorful boxes projecting from the detected AprilTags.  The boxes are unrelated to your goal here, but they do verify that your OpMode's AprilTag detection is working.  Hooray!
 
-<i>Look closely to see the X, Y and Z axis at the center of each AprilTag; they are green, red and blue, respectively.  You can also see the larger blue and green box protruding from each AprilTag.  These are indicators related to **pose** (position and orientation), beyond the scope of this tutorial. 
- Yes, you could navigate based on the Signal Sleeve!</i>
+<i>Look closely to see the X, Y and Z axis at the center of each AprilTag.  You can also see the larger blue and green box protruding from each AprilTag.  These indicators relate to **pose** (position and orientation), beyond the scope of this tutorial.  Yes, you could **navigate** based on the Signal Sleeve!</i>
 
 Select `Camera Stream` again from the 3-dots menu to close it.  Stop the OpMode, there's nothing to run yet.
 
@@ -336,16 +347,15 @@ Place this in the OpMode, just after the `getAllDetections` myBlock.
 
 Now let's find out if an AprilTag was detected in the current loop cycle.
 
-<i>This tutorial uses a Logic approach intended to be **very easy to follow**; there are more robust and efficient ways.  Here our goal is detecting **one and only one** AprilTag -- it must be the right one.</i>
+<i>This tutorial uses a Logic approach intended to be **very easy to follow**; there are more robust and efficient ways.  Here the goal is detecting **one and only one** AprilTag -- probably the one on your Signal Sleeve.</i>
 
-From the Logic menu, select or build a Block with IF DO, ELSE IF DO, ELSE.  For now, keep it floating in the open white workspace -- easier to see what you're building.
+From the Logic menu, pull out the Block with [ IF DO - ELSE IF DO - ELSE ].  For now, keep it floating in the open white workspace -- easier to see what you're building.
 
-In the FTC POWERPLAY Autonomous phase, you probably care about 3 scenarios: no detections, 2 or more detections, or (best of all) exactly one detection. 
- Set these up in your Logic structure.
+This example logic assumes you care about 3 scenarios: **no** detections, **2 or more** detections, or (best of all) **exactly one** detection. The last scenario is the 'leftover'. Set these up in your Logic structure.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/660-if-num-Detections-1.png]]</p>
 
-The IF-DO structure (yellow rectangle) and Compare Block (orange rectangle) are found in the Logic toolbox.  Raw numbers like 0 and 2 are found in the Math toolbox (green oval).
+The IF-DO structure (yellow rectangle) and Compare Block (orange rectangle) are found in the **Logic** toolbox.  Raw numbers like 0 and 2 are found in the **Math** toolbox (green oval).
 
 Add messages for the two scenarios that **don't** call for action: zero detections, and two or more detections.
 
@@ -390,17 +400,17 @@ You must decide how the loop should **stop repeating**.  Your OpMode now loops u
 Some choices for ending the loop:
 - (a) immediately upon any detection (even if multiple)
 - (b) immediately upon a single detection (and no others)
-- (c) save "x" number of single detections, use the most frequent
+- (c) save 10 (or 100) single detections, use the most frequent
 - (d) 10 (or 100) identical detections in a row
 - (e) loop for time, use only the last single detection
 - (f) loop for time, use the most frequent detection
 - (g) ...any other process or logic for choosing
 
-To help decide, carefully observe the Telemetry data on the Driver Station screen.  Or consider saving the detection data to a spreadsheet, for later evaluation (see separate article on [**FTC Datalogging**](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Datalogging).
+To help decide, carefully observe the Telemetry report on the Driver Station screen.  Or consider saving the detection data to a spreadsheet, for later evaluation (see separate article on [**FTC Datalogging**](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Datalogging)).
 
-To exit based on time, see the separate article on [**FTC Timers**](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Timers-in-FTC-Blocks).  Scroll down to its first example, [**Loop for Time**](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Timers-in-FTC-Blocks#1-loop-for-time).
+To exit based on **time**, see the separate article on [**FTC Timers**](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Timers-in-FTC-Blocks).  Scroll down to its first example, [**Loop for Time**](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/Timers-in-FTC-Blocks#1-loop-for-time).
 
-This tutorial's Logic made it easier to use the very simple **choice (b)**: exit the loop when one (and only one) AprilTag has been detected.  At that moment, the Variable `detectedID` should contain the number 1, 2 or 3 needed for Autonomous parking.
+This tutorial's logic made it easier to use the very simple **choice (b)**: exit the loop when one (and only one) AprilTag has been detected.  At that moment, the Variable `detectedID` should contain the number 1, 2 or 3 needed for Autonomous parking.
 
 You could set a Variable, or Boolean "flag", when that event has happened -- only in the `ELSE` branch of your IF-DO structure.
 
@@ -416,9 +426,9 @@ Consider a time limit, established in the INIT section (e.g. 5 seconds):
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/720-loop-exit-3.png]]</p>
 
-This example also covers the risk that `detectedID` is **never assigned** a detected value of 1, 2 or 3.  If its value is still 999 as intialized, there was no detection and you can decide what the robot should do.
+This example also covers the consequence of reaching the time limit: `detectedID` is **never assigned** a detected value of 1, 2 or 3.  If its value is still 999 as intialized, there was no detection and you can decide what the robot should do.
 
-Or, just pre-assign a default code (1, 2 or 3) to `detectedID`, to be treated afterwards as a real detection.  <i>What's the expected value of a 1/3 chance of 20 points?</i>
+Or, just pre-assign a default code (1, 2 or 3 instead of 999) to `detectedID`, to be treated afterwards as a real detection.  <i>What's the expected value of a 1/3 chance of 20 points?</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -475,9 +485,11 @@ It required learning about three major resources:
 - **EasyOpenCV**: an FTC-optimized version of OpenCV, an image processing library
 - **myBlocks**: custom Blocks created in OnBot Java (OBJ)
 
-This method can be compared to other ways to earn the Sleeve parking bonus using Blocks, including **FTC Machine Learning** to develop a TensorFlow Lite model.
+This method can be compared to other ways of earning the Sleeve bonus using Blocks, including **FTC Machine Learning** to develop a custom TensorFlow Lite model.
 
-This tutorial brought the reader to the same place as the official [**Blocks TFOD Sample OpMode**](http://ftc-docs.firstinspires.org/programming_resources/vision/blocks_tfod_opmode/blocks-tfod-opmode.html) for recognizing the standard POWERPLAY Signal.  Namely, the infinite `repeat while` loop can report a correct recognition -- forever.  A few exit options are provided here, but the reader must decide how to proceed from detection.
+This tutorial brought you to the **same place** as the official [**Blocks TFOD Sample OpMode**](http://ftc-docs.firstinspires.org/programming_resources/vision/blocks_tfod_opmode/blocks-tfod-opmode.html) for recognizing the standard POWERPLAY Signal.  Namely, the infinite `repeat while` loop can report a correct recognition -- forever.  A few exit options are provided here, but still you must decide how to proceed from detection.
+
+Best of luck in POWERPLAY!
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -491,6 +503,6 @@ Much credit to EasyOpenCV developer [**@Windwoes**](https://github.com/Windwoes)
 <!-- 
 This text does not appear at the published wiki.
 
-This article was inspired by LACES students without access to FTC-ML or Android Studio, wanting to solve the POWERPLAY Signal Sleeve challenge.
+This tutorial was inspired by LACES students without access to FTC-ML or Android Studio, wanting to solve the POWERPLAY Signal Sleeve challenge during the 2022 year-end holiday break.
 
 -->
