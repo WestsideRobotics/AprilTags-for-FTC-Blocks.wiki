@@ -1,5 +1,8 @@
 # AprilTags for FTC Blocks
-<i>v01 first draft posted 12-27-2022</i>
+<i>v01 12-27-2022 posted first draft</i>
+
+<i>v02 12-28-2022 feedback round 1</i>
+
 
 ## Introduction
 
@@ -17,7 +20,7 @@ A popular camera-based technology is **AprilTag**, a scanned image similar to a 
 
 Blocks teams will use three major resources here:
 
-- **AprilTag**: an open-source library for scanned images
+- **AprilTag**: an open-source library for scanning formatted images
 
 - **EasyOpenCV**: an FTC-optimized version of OpenCV, an image processing library
 
@@ -43,13 +46,13 @@ These samples represent different formats, or **families**.  Here you will choos
 
 We suggest a common family called **36h11**.  They're very nice people.
 
-Download this PDF file [**AprilTag_0-20_family36h11.pdf**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTag_0-20_family36h11.pdf) showing the **numbers 0 through 20** from the 36h11 family.  Each number is the **ID code** of that tag.
+Download this PDF file [**AprilTag_0-20_family36h11.pdf**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTag_0-20_family36h11.pdf) showing the **numbers 0 through 20** from the 36h11 family (capacity of [**587**](https://github.com/rgov/apriltag-pdfs/tree/main/tag36h11/us_letter/100mm)).  Each number is the **ID code** of that tag.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/015-AprilTagPDF-download.png]]</p>
 
 Click the Download button (green arrow above).  Save it on your computer in a **new folder** called "AprilTag for Blocks".  Other files will be stored here.
 
-Which images to put on the Sleeve?  Here we'll make the obvious and boring choice of **the numbers 1, 2 and 3**.  You are free to choose other standard (numeric) ID codes, from any family, or generate your own custom AprilTags.
+Which images to put on the Sleeve?  Here we'll make the obvious and boring choice of **the numbers 1, 2 and 3**.  You are free to choose other standard (numeric) [**ID codes**](https://github.com/rgov/apriltag-pdfs), from [**any family**](https://www.ssontech.com/docs/SynthEyesUM_files/Choosing_an_AprilTag.html), or generate your own custom AprilTags.  You might prefer having unique tags.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/020-tags-1-2-3.png]]</p>
 
@@ -67,11 +70,11 @@ You need only one file, containing the AprilTag library.  This is called an Andr
 
 https://repo1.maven.org/maven2/org/openftc/apriltag/1.1.1/apriltag-1.1.1.aar
 
-Where do `.aar` files come from?   Sometimes the developer of a library or repository makes an Android Archive (.aar) or Java Archive (.jar) available for public download, to encourage its use.
+Where do `.aar` files come from?   Android Archive is a compiled/packaged ready-to-use version of a library, so the user doesn't need to build from source code.  Sometimes the developer of a library or repository makes an `.aar` or `.jar` (Java Archive) available for public download, to encourage its use.
 
-In this case, the open-source AprilTag project is now coded in C and Python, but no longer in Java.  EasyOpenCV developer [**@Windwoes**](https://github.com/Windwoes) used [**JNI code**](https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/intro.html) to create this `.aar` file that's compatible with Java.  Hooray!
+In this case, the open-source AprilTag library is written in **C**, not Java.  EasyOpenCV developer [**@Windwoes**](https://github.com/Windwoes) used [**JNI code**](https://docs.oracle.com/javase/7/docs/technotes/guides/jni/spec/intro.html) to create this `.aar` file that's compatible with Java.  Hooray!
 
-How new is this resource?  The file was publicly released on Dec. 6, 2022 [**here**](https://github.com/OpenFTC/EOCV-AprilTag-Plugin/issues/4), now with the Dec. 22, 2022 update to version 1.1.1 as linked above.
+How new is this resource?  The current version 1.1.1 was released on Dec. 22, 2022.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -471,13 +474,13 @@ Use Blocks **Functions** for each sequence of driving actions.  This may include
 
 Did we really need all those intermediate Variables?  For the **learning opportunity**, yes.
 
-But if you are confident that the correct AprilTag ID code will **always** be detected immediately, this is possible:
+In theory, the following expression works, if an AprilTag ID code is **always** detected immediately:
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/750-slam-jam.png]]</p>
 
-Needs less code... and more luck!
+In reality, the myBlock `getOneDetection` crashes if there are no detections; the array list from `getAllDetections` has zero length.
 
-<i>With your new OnBot Java knowledge, you could just make... **One myBlock to rule them all**.
+<i>But with your new OnBot Java knowledge, you could just make... **One myBlock to rule them all**.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -486,7 +489,7 @@ Needs less code... and more luck!
 This tutorial described how Blocks teams can detect the Signal Sleeve in POWERPLAY using a fiducial image similar to a QR Code.
 
 It required learning about three major resources:
-- **AprilTag**: an open-source library for scanned images
+- **AprilTag**: an open-source library for scanning formatted images
 - **EasyOpenCV**: an FTC-optimized version of OpenCV, an image processing library
 - **myBlocks**: custom Blocks created in OnBot Java (OBJ)
 
