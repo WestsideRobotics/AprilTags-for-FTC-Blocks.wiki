@@ -8,11 +8,11 @@
 
 This tutorial describes an alternate way for **FTC Blocks teams** to detect the POWERPLAY Signal Sleeve using **AprilTag**.
 
-<i>Caveat: this is intended as a **learn-by-doing** exercise, not a place to "grab some code".  There is no complete OpMode at the end of this tutorial!  (But a patient student will be up and running.)</i>
+<i>Caveat: this is intended as a **learn-by-doing** exercise, not a place to "grab some code".  There is no complete OpMode at the end of this tutorial!  (But a patient student will soon be successfully detecting AprilTags.)</i>
 
 The officially suggested technology is [**FTC-ML**](https://ftc-docs.firstinspires.org/ftc_ml/index.html), using Machine Learning to train a custom [**TensorFlow Lite**](http://ftc-docs.firstinspires.org/programming_resources/vision/tensorflow_pp_2022/tensorflow_pp_2022.html) model.  The resulting model of a team's Sleeve can be used in [**Blocks**](https://ftc-docs.firstinspires.org/ftc_ml/implement/blocks/blocks.html) or [**Java**](https://ftc-docs.firstinspires.org/ftc_ml/implement/obj/obj.html) Sample OpModes for TensorFlow Object Detection (TFOD).
 
-FTC teams are free to use **other methods** to detect the Sleeve.  Blocks or Java teams can use a [**color sensor**](https://www.revrobotics.com/rev-31-1537/), which works best at close range.   Detecting color or other simple features via webcam (without TFOD) is also possible.
+FTC teams are free to use **other methods** to detect the Sleeve.  Blocks or Java teams can use a [**color sensor**](https://www.revrobotics.com/rev-31-1537/), which works at close range.   Detecting color or other simple features via webcam (without TFOD) is also possible.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/001-apriltagrobots.png]]</p>
 
@@ -30,7 +30,7 @@ Much credit to EasyOpenCV developer [**@Windwoes**](https://github.com/Windwoes)
 
 <i>This tutorial uses a **webcam**.  Simple edits would allow using the **internal camera** of an Android RC phone.</i>
 
-<i>This capability exists for an FTC Robot Controller (RC) running Android 7 and higher. Moto G 2nd Gen and Moto G 3rd Gen RC phones cannot use this feature.</i>
+<i>This capability exists for an FTC Robot Controller (RC) running Android 7 and higher. Moto G 2nd Gen and Moto G 3rd Gen RC phones cannot use external libraries.</i>
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -56,7 +56,7 @@ Which images to put on the Sleeve?  Here we'll make the obvious and boring choic
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/020-tags-1-2-3.png]]</p>
 
-Later you can print and attach, or otherwise display, these images on a Signal Sleeve in accordance with [**FTC Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), Section 7.5, [**as amended**](https://ftc-qa.firstinspires.org/).
+Later you can print these images on a [**Signal Sleeve**](https://www.firstinspires.org/sites/default/files/uploads/resource_library/ftc/signal-sleeve-template.pdf) in accordance with [**FTC Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), Section 7.5, [**as amended**](https://ftc-qa.firstinspires.org/).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -112,9 +112,7 @@ Now these two libraries can provide their Java classes related to AprilTag and c
 
 ## Background Study
 
-You want to make these Java methods available to Blocks, in the form of myBlocks.
-
-To proceed, you should **read and generally follow some Java code**.  Not to worry!  The following two tutorials help you learn what the Java code is doing.
+To make these Java methods available to Blocks (as myBlocks), you must **read and generally follow some Java code**.  Not to worry!  The following two tutorials help you learn what the Java code is doing.
 
 Read at least the first 4 sections of this tutorial on **myBlocks**:
 
@@ -204,7 +202,7 @@ Finally you must set up the connection to the webcam, and the tools to process i
 
 <i>EasyOpenCV does **not** use Vuforia to access the webcam, as for TensorFlow Object Detection (TFOD).  Instead it uses OpenCV software.</i>
 
-First you'll create a "pipeline", the steps to collect and process images from the camera.  You can learn more about pipelines [**here**](https://github.com/OpenFTC/EasyOpenCV/blob/master/doc/user_docs/pipelines_overview.md).
+Here you'll create a "pipeline", the steps to collect and process images from the camera.  You can learn more about pipelines [**here**](https://github.com/OpenFTC/EasyOpenCV/blob/master/doc/user_docs/pipelines_overview.md).
 
 Click the following link, to see the Java program that operates the pipeline:
 
@@ -252,7 +250,7 @@ At last!  Let's make a **Blocks OpMode** to detect an AprilTag.  Click `Blocks` 
 
 Click `Create New Op Mode`, name it `mySample_AprilTagWebcam`, then click `OK`.  You don't need an existing Sample OpMode -- you will use your own custom myBlocks!
 
-First change the OpMode type from TeleOp to Autonomous; this sample will not use the gamepads.
+First change the OpMode type from TeleOp to **Autonomous**; this sample will not use the gamepads.
 
 At the left side menu (palette or toolbox), see the new entry called `Java Classes`.  Click that to see all classes that contain myBlocks.
 
@@ -302,13 +300,15 @@ Later you could begin evaluating the Sleeve images **before START**, but don't l
 
 We can already test this INIT portion of the OpMode, to verify the pipeline is working.
 
-Click `Save OpMode`, then connect your Driver Station device (Driver Hub or DS phone) to the Robot Controller.
+Click `Save OpMode`, then connect your Driver Station device (Driver Hub or DS phone) to the Robot Controller (Control Hub or RC phone).
 
-Select your OpMode from the Autonomous menu, turn off the 30-second timer, then touch `**INIT**`.  Don't touch START!
+Confirm the active configuration includes a UVC-compatible webcam (named **"Webcam 1"**) plugged into the Robot Controller.
+
+Select your OpMode from the Autonomous menu, turn **off** the 30-second timer, then touch `**INIT**`.  Don't touch START!
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/600-DS-Camera-Stream-menu.png]]</p>
 
-Touch the 3-dots menu icon at top right, and select the new item `Camera Stream`.  This should be familiar from your work with TFOD.  The display shows the webcam's view; touch the image to update it.  (It's not live video, to conserve bandwidth.)
+Touch the 3-dots menu icon at top right, and select the new item **`Camera Stream`**.  This should be familiar from your work with TFOD.  The display shows the webcam's view; touch the image to update it.  (It's not live video, to conserve bandwidth.)
 
 Now point the webcam at these AprilTag ID codes of 1, 2 and 3.  Refresh the Camera Stream.
 
@@ -353,7 +353,7 @@ Place this in the OpMode, just after the `getAllDetections` myBlock.
 
 Now let's find out if an AprilTag was detected in the current loop cycle.
 
-<i>This tutorial uses a Logic approach intended to be **very easy to follow**; there are more robust and efficient ways.  Here the goal is detecting **one and only one** AprilTag -- probably the one on your Signal Sleeve.</i>
+<i>This tutorial uses a **logic** approach intended to be **very easy to follow**, not the most robust or efficient.  Here the goal is detecting **one and only one** AprilTag -- probably the one on your Signal Sleeve.</i>
 
 From the Logic menu, pull out the Block with [ IF DO - ELSE IF DO - ELSE ].  For now, keep it floating in the open white workspace -- easier to see what you're building.
 
@@ -393,7 +393,7 @@ Touch INIT, and preview the `Camera Stream` -- always a good idea to check camer
 
 Select `Camera Stream` again to close it, then touch the START arrow.
 
-Observe your Telemetry, and have fun!
+**Congratulations!!** Observe your Telemetry, and have fun!
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -450,9 +450,9 @@ Place this Block immediately after exiting from the green `repeat while` loop.
 
 ## Field Testing
 
-Print and attach, or otherwise display, your AprilTag images on a Signal Sleeve in accordance with [**FTC Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), Section 7.5, [**as amended**](https://ftc-qa.firstinspires.org/).
+Print your AprilTag images on a [**Signal Sleeve**](https://www.firstinspires.org/sites/default/files/uploads/resource_library/ftc/signal-sleeve-template.pdf) in accordance with [**FTC Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), Section 7.5, [**as amended**](https://ftc-qa.firstinspires.org/).
 
-Experiment with tag sizes and positions, webcam placement and angle, lighting, backgrounds, etc.  Find a combination you like, and document this in your Engineering Notebook or Portfolio.
+Experiment with tag sizes and positions, webcam placement and angle, lighting, backgrounds, etc.  You may notice detection differences between a flat vs. curved image.  Determine your best conditions, and document this in your Engineering Notebook or Portfolio.  
 
 Adjust your Blocks code as needed, based on real-world conditions of the FTC field and your robot.  This might include **camera resolution**, described above for `startAprilTagDetector`, or **detection logic**.  For advanced adjustments, see a separate tutorial on [**webcam settings**](http://ftc-docs.firstinspires.org/programming_resources/vision/webcam_controls/webcam-controls.html).
 
