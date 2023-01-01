@@ -258,7 +258,8 @@ Assign `myDetector` with the `createAprilTagDetector` myBlock from the AprilTag 
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/525-createDetector.png]]</p>
 
-<i>The default parameter values don't matter, for our simple task of getting an AprilTag ID code.</i>
+<i>If you edited the OnBot Java file to change webcam to RC phone camera, this myBlock's heading will read "FOR RC PHONE ONLY (internal camera)". 
+ Changing back and forth requires changing the OBJ file -- you might prefer to make two versions.  They could be named `AprilTagIdCodeWebcam` and `AprilTagIdCodePhoneCam`.  Both **Java Classes** would be available in Blocks.</i>
 
 From the AprilTag toolbox, pull out another myBlock called `startAprilTagDetector`.  Plug in the Variable or object `myDetector` which was created in the previous step.
 
@@ -309,7 +310,7 @@ Now point the camera at these AprilTag ID codes of 1, 2 and 3.  Refresh the Came
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/020-tags-1-2-3.png]]</p>
 
-<i>You could also open the PDF file containing the numbers 0 through 20, in the family 36h11.  Or search Google for AprilTag images.</i>.
+<i>You could also open the PDF file containing the numbers 0 through 20, in the family 36h11.  Or search Google for AprilTag images.</i>
 
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/610-DS-Camera-Stream-1-2-3.png]]</p>
