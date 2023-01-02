@@ -169,7 +169,7 @@ Now the file **`AprilTagIdCode.java`** is downloaded to your computer.
 
 In OnBot Java, click the **`Upload Files`** icon.  This places the file in the **`teamcode`** folder.
 
-Still in OnBot Java, click the filename to open it.  Read through the Java code, looking at the 7 methods and their myBlock annotations.  Each one will become a myBlock that appears in the Blocks menu, under Java Classes.
+Still in OnBot Java (OBJ), click the filename to open it.  Read through the Java code, looking at the 7 methods and their myBlock annotations.  Each one will become a myBlock that appears in the Blocks menu, under Java Classes.
 
 Each annotation includes a short comment describing the method.  In general you'll use these methods in the order they are defined:
 
@@ -187,7 +187,7 @@ Each annotation includes a short comment describing the method.  In general you'
 
 - `closeAprilTagDetector()`
 
-**<i>No webcam?</i>**  To use the **internal camera** of a Robot Controller phone, just make three simple edits as described in the Java code.  Easy!
+**<i>No webcam?</i>**  To use the **internal camera** of a Robot Controller (RC) phone, just make **three simple edits** as described in the Java code.  Easy!  Make those edits in OBJ running on that RC phone, and **Rename** that OBJ file **`AprilTagIdCodePhoneCam.java`**.
 
 This Java file is a simplified version of [**a more capable sample**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTagBlocksBridge.java) provided by [**@Windwoes**](https://github.com/Windwoes).  It can provide location and orientation information -- something to consider!
 
@@ -242,7 +242,7 @@ Click `Create New Op Mode`, name it **`Sample_AprilTag_ID_Code`**, then click `O
 
 First change the OpMode type from TeleOp to **Autonomous**; this sample will not use the gamepads.
 
-At the left side menu (palette or toolbox), see the new entry called **`Java Classes`**.  Click that to see all classes that contain myBlocks.
+At the left side menu (palette or toolbox), click the new entry called **`Java Classes`** to see all classes that contain myBlocks.
 
 Your class is called **`AprilTagIdCode`**, the name of the Java file containing the methods.  You reviewed the 7 methods above, and now they appear as purple and green myBlocks.
 
@@ -258,9 +258,9 @@ Assign `myDetector` with the `createAprilTagDetector` myBlock from the AprilTag 
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/525-createDetector.png]]</p>
 
-<i>If you edited the OnBot Java file to change webcam to RC phone camera, this myBlock's heading will read "FOR RC PHONE ONLY (internal camera)". 
- Changing back and forth requires changing the OBJ file -- you might prefer to make two versions.  They could be named `AprilTagIdCodeWebcam` and `AprilTagIdCodePhoneCam`.  Both **Java Classes** would be available in Blocks.</i>
+<i>This myBlock's heading is **"FOR RC PHONE ONLY (internal camera)"** if you edited the OnBot Java (OBJ) file to change from webcam.  Make those edits only on an RC phone that uses its internal camera.  Rename that OBJ file **`AprilTagIdCodePhoneCam.java`**.</i>
 
+<p>
 From the AprilTag toolbox, pull out another myBlock called `startAprilTagDetector`.  Plug in the Variable or object `myDetector` which was created in the previous step.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/535-startDetector.png]]</p>
