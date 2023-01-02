@@ -5,6 +5,8 @@
 
 <i>v03 12-31-2022 omit parameters, add RC cam, change download, rename files, new images</i>
 
+<i>v04 1-2-2023 provide myBlocks for webcam and RC phone camera, add camera orientation to OBJ</i>
+
 ## Introduction
 
 This tutorial describes an alternate way for **FTC Blocks teams** to detect the POWERPLAY Signal Sleeve using **AprilTag**.
@@ -29,7 +31,7 @@ Blocks teams will use three major resources here:
 
 Much credit to EasyOpenCV developer [**@Windwoes**](https://github.com/Windwoes), myBlocks developer [**@lizlooney**](https://github.com/lizlooney), and the smart people at [**UMich/AprilTag**](https://april.eecs.umich.edu/software/apriltag).
 
-<i>This tutorial supports **webcam**, and provides simple edits to use the **internal camera** of an Android RC phone.</i>
+<i>This tutorial supports **webcam** and the **internal camera** of an Android RC phone.</i>
 
 <i>This capability exists for an FTC Robot Controller (RC) running Android 7 and higher. Moto G 2nd Gen and Moto G 3rd Gen RC phones cannot use external libraries.</i>
 
@@ -97,7 +99,7 @@ Again, you are welcome to learn all about EasyOpenCV's many [**useful features**
 
 Turn on your Robot Controller (Control Hub or RC phone), and connect your computer to the RC's WiFi network as usual.  In the Chrome browser, open the FTC programming interface and click `OnBotJava`.
 
-At the top left, click the large black "Upload" arrow (see green circle below).  Navigate to your "AprilTag for Blocks" folder, and upload both **`.aar`** files, one at a time:
+At the top left, click the large black "Upload" arrow (see green circle below).  Navigate to your "AprilTag for Blocks" folder, and upload both **`.aar`** files:
 
 - `apriltag-1.1.1.aar` 
 
@@ -107,7 +109,7 @@ At the top left, click the large black "Upload" arrow (see green circle below). 
 
 As shown above in the yellow rectangle, this action creates a folder called ExternalLibraries containing the two uploaded library Archive files.
 
-Now these two libraries can provide their Java classes related to AprilTag and computer vision.  Below we will we create Java methods or commands that use these classes.
+Now these two libraries can provide their **Java classes** related to AprilTag and computer vision.  Below we will we create Java commands, or **methods**, that use these classes.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -169,11 +171,13 @@ Now the file **`AprilTagIdCode.java`** is downloaded to your computer.
 
 In OnBot Java, click the **`Upload Files`** icon.  This places the file in the **`teamcode`** folder.
 
-Still in OnBot Java (OBJ), click the filename to open it.  Read through the Java code, looking at the 7 methods and their myBlock annotations.  Each one will become a myBlock that appears in the Blocks menu, under Java Classes.
+Still in OnBot Java (OBJ), click the filename to open it.  **Read through the Java code**, looking at the 8 methods and their myBlock annotations.  Each one will become a myBlock that appears in the Blocks menu, under Java Classes.
 
 Each annotation includes a short comment describing the method.  In general you'll use these methods in the order they are defined:
 
-- `createAprilTagDetector()`
+- `createAprilTagDetector()` (for webcam)
+
+- `createAprilTagDetector()` (for RC phone camera)
 
 - `startAprilTagDetector()`
 
@@ -186,8 +190,6 @@ Each annotation includes a short comment describing the method.  In general you'
 - `getID()`
 
 - `closeAprilTagDetector()`
-
-**<i>No webcam?</i>**  To use the **internal camera** of a Robot Controller (RC) phone, just make **three simple edits** as described in the Java code.  Easy!  Make those edits in OBJ running on that RC phone, and **Rename** that OBJ file **`AprilTagIdCodePhoneCam.java`**.
 
 This Java file is a simplified version of [**a more capable sample**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/blob/main/resources/AprilTagBlocksBridge.java) provided by [**@Windwoes**](https://github.com/Windwoes).  It can provide location and orientation information -- something to consider!
 
@@ -244,24 +246,25 @@ First change the OpMode type from TeleOp to **Autonomous**; this sample will not
 
 At the left side menu (palette or toolbox), click the new entry called **`Java Classes`** to see all classes that contain myBlocks.
 
-Your class is called **`AprilTagIdCode`**, the name of the Java file containing the methods.  You reviewed the 7 methods above, and now they appear as purple and green myBlocks.
+Your class is called **`AprilTagIdCode`**, the name of the Java file containing the methods.  You reviewed the 8 methods above, and now they appear as purple and green myBlocks.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/500-AprilTag-palette.png]]</p>
 
-Numeric parameters appear as pre-filled sockets.  These default values can be edited directly in Blocks, if needed.
+Numeric and text parameters appear as pre-filled sockets.  These default values can be edited directly in Blocks, if needed.
 
-At the Variables menu, click `Create variable...` to make a new Variable called "myDetector".  This Java object is the name of **your pipeline** to collect and process camera images.
+At the Variables menu, click `Create variable...` to make a new Variable called "myDetector".  This Java **object** is the name of **your pipeline** to collect and process camera images.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/510-new-Variable.png]]</p>
 
-Assign `myDetector` with the `createAprilTagDetector` myBlock from the AprilTag toolbox.
+In the open white workspace, assign `myDetector` with the `createAprilTagDetector` myBlock from the AprilTag toolbox.  Choose the version for **WEBCAM** or **RC PHONE (internal camera)**, to be used on the RC device now connected to your programming laptop.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/525-createDetector.png]]</p>
 
-<i>This myBlock's heading is **"FOR RC PHONE ONLY (internal camera)"** if you edited the OnBot Java (OBJ) file to change from webcam.  Make those edits only on an RC phone that uses its internal camera.  Rename that OBJ file **`AprilTagIdCodePhoneCam.java`**.</i>
+Again, choose the myBlock for **this robot's** camera type.  Here is the version for RC Phone internal camera:
 
-<p>
-From the AprilTag toolbox, pull out another myBlock called `startAprilTagDetector`.  Plug in the Variable or object `myDetector` which was created in the previous step.
+<p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/526-createDetector-phone-cam.png]]</p>
+
+Still in the open white workspace, pull out another myBlock called `startAprilTagDetector`.  Plug in the Variable, or Java object, `myDetector` which was created in the previous step.
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/535-startDetector.png]]</p>
 
@@ -291,10 +294,7 @@ We can already test this INIT portion of the OpMode, to verify the pipeline is w
 
 Click `Save OpMode`, then connect/pair your Driver Station device (Driver Hub or DS phone) to the Robot Controller (Control Hub or RC phone).
 
-If using a webcam, it should be:
-- UVC-compatible
-- named **"Webcam 1"** in the active configuration
-- plugged into the Robot Controller
+If using a **webcam**, it should be UVC-compatible and plugged into the Robot Controller.  Verify that your `createAprilTagDetector` myBlock shows the **webcam's name** from the active configuration.
 
 Select your OpMode from the Autonomous menu, turn **off** the 30-second timer, then touch `**INIT**`.  Don't touch START!
 
@@ -316,6 +316,8 @@ Now point the camera at these AprilTag ID codes of 1, 2 and 3.  Refresh the Came
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/610-DS-Camera-Stream-1-2-3.png]]</p>
 
 **WOW!**  You should see colorful boxes projecting from the detected AprilTags.  The boxes are unrelated to your goal here, but they do verify that your OpMode's AprilTag detection is working.  Hooray!
+
+<i>If desired, you can specify **camera orientation** in the OnBot Java file `AprilTagIdCode.java`, in the method `startAprilTagDetector()`.  This would allow, for example, a webcam to be **mounted sideways**, providing an **upright preview** in Camera Stream.  This is optional, since AprilTags can be detected in any orientation.</i>
 
 <i>Look closely to see the X, Y and Z axis at the center of each AprilTag.  You can also see the larger blue and green box protruding from each AprilTag.  These indicators relate to **pose** (position and orientation), beyond the scope of this tutorial.  Yes, it's possible to **navigate** based on the Signal Sleeve!</i>
 
@@ -450,7 +452,11 @@ Print your AprilTag images on a [**Signal Sleeve**](https://www.firstinspires.or
 
 Experiment with tag sizes and positions, camera placement and angle, lighting, backgrounds, etc.  You may notice detection differences between a flat vs. curved image.  Determine your best conditions, and document this in your Engineering Notebook or Portfolio.  
 
-Adjust your Blocks code as needed, based on real-world conditions of the FTC field and your robot.  This might include **camera resolution**, described above for `startAprilTagDetector`, or **detection logic**.  For advanced adjustments, see a separate tutorial on [**webcam settings**](http://ftc-docs.firstinspires.org/programming_resources/vision/webcam_controls/webcam-controls.html).
+Adjust your Blocks code as needed, based on real-world conditions of the FTC field and your robot.  This might include **camera resolution**, described above for `startAprilTagDetector`, or **detection logic**.
+
+You may also specify **camera orientation** in the OnBot Java file `AprilTagIdCode.java`, in the method `startAprilTagDetector()`.
+
+For advanced adjustments, see a separate tutorial on [**webcam settings**](http://ftc-docs.firstinspires.org/programming_resources/vision/webcam_controls/webcam-controls.html).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
