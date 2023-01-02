@@ -265,9 +265,9 @@ From the AprilTag toolbox, pull out another myBlock called `startAprilTagDetecto
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/535-startDetector.png]]</p>
 
-This myBlock uses a default **camera resolution** of 640 x 480 pixels.  The values here must be **supported by your webcam** and [**adequate**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#Field-Testing) for detecting your AprilTag on the Signal Sleeve at the intended distance.
+This myBlock uses a default **camera resolution** of 640 x 480 pixels.  The values here must be **supported by your camera** and [**adequate**](https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#Field-Testing) for detecting your AprilTag on the Signal Sleeve at the intended distance.
 
-If the values aren't supported, your OpMode will give an error message that should list the actual resolutions supported by your webcam:
+If the values aren't supported, your OpMode will give an error message that should list the actual resolutions supported by your webcam or phone camera:
 
 <p align="center">[[https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki/images/550-DH-resolution-error.png]]</p>
 
