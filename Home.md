@@ -111,7 +111,7 @@ As shown above in the yellow rectangle, this action creates a folder called Exte
 
 At this point you must **restart the Robot Controller** app, to properly load these libraries.  For Control Hub, turn its **power switch off**, then turn it back on.  For RC phone, simply **Exit** the RC app and re-open it.
 
-Now these two libraries can provide their **Java classes** related to AprilTag and computer vision.  Below we will we create Java commands, or **methods**, that use these classes.
+Now these two libraries can provide their **Java classes** related to AprilTag and computer vision.  Below we will we create **Java methods** that use these classes.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
@@ -341,7 +341,7 @@ Now this new Variable, or Java object, contains the data from any and all detect
 
 Place this expression inside the green `repeat while` loop, just after the blue comment `Put loop blocks here`.
 
-<i>`allDetections` is a Java array, or list, of all detections (if any) and their data.  Each detection in the list has an index number, starting with zero.</i>
+<i>`allDetections` is a **Java list** of all detections (if any) and their data.  Each detection in the list has an index number, starting with zero.</i>
 
 Create another new Variable, called `numberOfDetections`.
 
