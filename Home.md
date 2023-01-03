@@ -109,6 +109,8 @@ At the top left, click the large black "Upload" arrow (see green circle below). 
 
 As shown above in the yellow rectangle, this action creates a folder called ExternalLibraries containing the two uploaded library Archive files.
 
+At this point you must **restart the Robot Controller** app, to properly load these libraries.  For Control Hub, turn its **power switch off**, then turn it back on.  For RC phone, simply **Exit** the RC app and re-open it.
+
 Now these two libraries can provide their **Java classes** related to AprilTag and computer vision.  Below we will we create Java commands, or **methods**, that use these classes.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
@@ -296,7 +298,7 @@ Click `Save OpMode`, then connect/pair your Driver Station device (Driver Hub or
 
 If using a **webcam**, it should be UVC-compatible and plugged into the Robot Controller.  Verify that your `createAprilTagDetector` myBlock shows the **webcam's name** from the active configuration.
 
-Select your OpMode from the Autonomous menu, turn **off** the 30-second timer, then touch `**INIT**`.  Don't touch START!
+Select your OpMode from the Autonomous menu, turn **off** the 30-second timer, then touch **INIT**.  Don't touch START!
 
 <i>If using an RC phone's internal camera, a video preview will appear on the RC screen.</i>
 
@@ -453,6 +455,8 @@ Print your AprilTag images on a [**Signal Sleeve**](https://www.firstinspires.or
 Experiment with tag sizes and positions, camera placement and angle, lighting, backgrounds, etc.  You may notice detection differences between a flat vs. curved image.  Determine your best conditions, and document this in your Engineering Notebook or Portfolio.  
 
 Adjust your Blocks code as needed, based on real-world conditions of the FTC field and your robot.  This might include **camera resolution**, described above for `startAprilTagDetector`, or **detection logic**.
+
+Be careful when increasing camera resolution above the default 640 x 480 pixels.  Higher resolution can cause the **frame rate** to decrease, which may increase the time needed for detection.
 
 You may also specify **camera orientation** in the OnBot Java file `AprilTagIdCode.java`, in the method `startAprilTagDetector()`.
 
