@@ -450,7 +450,11 @@ Place this Block immediately after exiting from the green `repeat while` loop.
 
 ## Field Testing
 
-Print your AprilTag images on a [**Signal Sleeve**](https://www.firstinspires.org/sites/default/files/uploads/resource_library/ftc/signal-sleeve-template.pdf) in accordance with [**FTC Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), Section 7.5, [**as amended**](https://ftc-qa.firstinspires.org/).
+Print your AprilTag images on a POWERPLAY **Signal Sleeve** in accordance with [**FTC Game Manual 1**](https://www.firstinspires.org/resource-library/ftc/game-and-season-info), Section 7.5, [**as amended**](https://ftc-qa.firstinspires.org/).
+
+- [**PDF template**](https://www.firstinspires.org/sites/default/files/uploads/resource_library/ftc/signal-sleeve-template.pdf)
+
+- [**PowerPoint template**](https://www.firstinspires.org/sites/default/files/uploads/resource_library/ftc/signal-sleeve-template-ppt-version.pptx)
 
 Experiment with tag sizes and positions, camera placement and angle, lighting, backgrounds, etc.  You may notice detection differences between a flat vs. curved image.  Determine your best conditions, and document this in your Engineering Notebook or Portfolio.  
 
