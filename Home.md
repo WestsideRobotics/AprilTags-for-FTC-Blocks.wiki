@@ -1,4 +1,8 @@
 # AprilTags for FTC Blocks
+
+<!-- 
+This text does not appear at the published wiki.
+
 <i>v01 12-27-2022 posted first draft</i>
 
 <i>v02 12-28-2022 feedback round 1</i>
@@ -6,6 +10,9 @@
 <i>v03 12-31-2022 omit parameters, add RC cam, change download, rename files, new images</i>
 
 <i>v04 1-2-2023 provide myBlocks for webcam and RC phone camera, add camera orientation to OBJ</i>
+
+-->
+
 
 ## Introduction
 
@@ -111,7 +118,7 @@ As shown above in the yellow rectangle, this action creates a folder called Exte
 
 At this point you must **restart the Robot Controller** app, to properly load these libraries.  For Control Hub, turn its **power switch off**, then turn it back on.  For RC phone, simply **Exit** the RC app and re-open it.
 
-Now these two libraries can provide their **Java classes** related to AprilTag and computer vision.  Below we will we create **Java methods** that use these classes.
+Now these two libraries can provide their **Java classes** related to AprilTag and computer vision.  Below, we will create **Java methods** that use these classes.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/AprilTags-for-FTC-Blocks/wiki#AprilTags-for-FTC-Blocks]]</i><p>
 
